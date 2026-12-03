@@ -40,6 +40,20 @@ Add `vchord` to `shared_preload_libraries`, restart PostgreSQL, and enable the e
 CREATE EXTENSION IF NOT EXISTS vchord CASCADE;
 ```
 
+For [CloudNativePG](https://cloudnative-pg.io/) on PostgreSQL 18 or later, each release also publishes `ghcr.io/pgsty/cnpg/vchord:<version>-<major>` as an [image volume extension](https://cloudnative-pg.io/documentation/current/imagevolume_extensions/) for `bookworm` and `trixie` operand images. `standard` operand images include pgvector; with a `minimal` image, also mount `ghcr.io/cloudnative-pg/pgvector`. See [Kubernetes](https://vchord.pgsty.com/docs/vchord/admin/kubernetes/) for the full setup.
+
+```yaml
+spec:
+  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie
+  postgresql:
+    shared_preload_libraries:
+      - vchord
+    extensions:
+      - name: vchord
+        image:
+          reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-18
+```
+
 ## Usage
 
 ```sql
